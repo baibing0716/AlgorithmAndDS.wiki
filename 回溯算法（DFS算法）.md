@@ -39,11 +39,11 @@ bool DFS(Node n, ind d) {
     }
     for (Node nextnode in nownode) { //选择一个与当前节点相邻的节点
         if (visit[nextnode] == false) {
-            visit[nextnode] = true;
+            visit[nextnode] = true;       // 做选择 ------------在DFS外部
             if (DFS(nextnode, d + 1)) {
                 return true; //找到解了，递归告诉上层，你找到了
             }
-            visit[nextnode] = false; //重新设为false,因为有可能出现在下一条搜索的路径
+            visit[nextnode] = false;     // 撤销选择-----------在DFS外部
         }
         //到达这里的话，说明本次的路径不符合条件，重新选条路，继续搜索
     }
