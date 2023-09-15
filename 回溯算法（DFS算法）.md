@@ -88,3 +88,72 @@ vector<vector<int>> result(vector<int>& nums)
     return permute(nums);
 }
 ```
+# 6. N皇后问题
+![N皇后](https://labuladong.github.io/algo/images/backtracking/queens.jpg)
+```
+[
+    [".Q..","...Q","Q...","..Q."],                   // 对应左边的图片  对应一个棋盘
+    ["..Q.","Q...","...Q",".Q.."]                    // 对应右边的图片  对应另一个棋盘
+]
+
+皇后可以攻击同一行、同一列、左上左下右上右下四个方向的任意单位
+vector<vector<string> res;
+vector<vector<string> solveNQueues(int n)            // 输入的n表示 n * n的棋盘格
+{  
+     // board表示一个棋盘 '.'表示空 'Q'表示皇后 初始化棋盘为空
+     vector<string> board(n, string(n, '.'));
+     backtrack(board, 0);
+     return res;
+}
+
+// 路径：     board中 < row的那些都已经成功放置了皇后
+// 选择列表： 第row行的所有列都是放置都是放置皇后的选择
+// 结束条件： row超过board的最后一行
+void backtrack(vector<string>& board, int row)         // 一个board对应其中一种解法
+{
+    // 触发结束条件
+    if (row == board.size()) {
+        res.push_back(board);
+        return;
+    }
+    int n = board[row].size();                        // 在棋盘的某一行上做选择 是否放置Q 
+    for (int col = 0; col < n; col++) {
+        // 排除不合法选择
+        if (!isValid(board, row, col)) {
+            continue;   
+        }
+        // 做选择
+        board[row][col] = 'Q';
+        // 进入下一层决策树
+        backtrack(board, row + 1);
+        board[row][col] = '.';
+    }
+}
+
+// isValid函数实现 是否可以在 board[row][col]放置皇后的问题
+bool isValid(vector<string>& board, int row, int col)
+{
+    int n = board.size();
+    // 检查列是否有皇后冲突
+    for (int i = 0; i <= row; i++) {
+        if (board[i][col] == 'Q') {
+            return false;
+        }
+    }
+
+    // 检查右上方是否有皇后互相冲突
+    for (int i = row - 1, j = col + 1; i >= 0 && j < n; i--, j++) {
+        if (board[i][col] == 'Q') {
+            return false;
+        }
+    }
+
+   //  检查左上方是否有皇后互相冲突
+   for (int i = row - 1, j = col - 1; i >= 0 && j >= 0; i--, j--) {
+        if (board[i][col] == 'Q') {
+            return false;
+        }
+   }
+   return true;
+}
+```
