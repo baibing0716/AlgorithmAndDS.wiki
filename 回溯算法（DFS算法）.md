@@ -52,3 +52,39 @@ bool DFS(Node n, ind d) {
     return false; //搜索无解
 }
 ```
+# 5. 全排列
+```
+vector<vector<int>> res;
+vector<vector<int>> permute(vector<int>& nums)
+{
+    vector<int> track;                           // 记录路径（决策树所选择的路径）
+    vector<bool> used(nums.size(), false);       // 记录当前的节点是否已经被选择
+    backtrack(nums, track, used);
+}
+
+void backtrack(vector<int>& nums, vector<int>& track, vector<bool>& used)   // track到最后追踪的是一条完整的路径  used是记录路径的选择
+{
+    if (track.size() == nums.size()) {
+         res.push_back(track);
+         return;
+    }
+    for (int i = 0; i < nums.size(); i++) {
+         // 排除不合法选择, 如果该节点已经被选择【已经在track中】
+         if (used[i]) {
+             continue;    
+         }
+         // 做选择
+         track.push_back(nums[i]);
+         used[i] = true;
+         // 进入下一层决策树
+         backtrack(nums, track, used);
+         // 撤销选择
+         track.pop_back(nums[i]);
+         used[i] = false;
+    }
+}
+vector<vector<int>> result(vector<int>& nums)
+{
+    return permute(nums);
+}
+```
