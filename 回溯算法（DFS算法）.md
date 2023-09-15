@@ -157,3 +157,26 @@ bool isValid(vector<string>& board, int row, int col)
    return true;
 }
 ```
+# 6. 数独问题
+```
+如果只需要一个合法的答案而非全部，如何解决？               用一个外部的变量去记录即可
+bool found = false;
+// 函数找到一个答案后就返回 true
+bool backtrack(vector<string>& board, int row) {
+    if (found) {
+        // 已经找到一个答案了，不用再找了
+        return;
+    }
+
+    // 触发结束条件
+    if (row == board.size()) {
+        res.push_back(board);
+        // 找到了第一个答案
+        found = true;
+        return;
+    }
+
+    ...
+}
+
+```
